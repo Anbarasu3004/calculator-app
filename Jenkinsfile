@@ -20,16 +20,11 @@ pipeline {
                 sh 'mvn package'
             }
         }
-
     }
 
     post {
-        success {
-            echo 'Build Successful'
-        }
-
-        failure {
-            echo 'Build Failed'
+        always {
+            junit '**/target/surefire-reports/*.xml'
         }
     }
 }

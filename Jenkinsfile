@@ -14,7 +14,17 @@ pipeline {
                 sh 'mvn test'
             }
         }
-
+ 
+stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                    mvn sonar:sonar \
+                    -Dsonar.projectKey=calculators-app
+                    '''
+                }
+            }
+        }
         stage('Package') {
             steps {
                 sh 'mvn package'

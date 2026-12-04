@@ -14,8 +14,8 @@ pipeline {
                 sh 'mvn test'
             }
         }
- 
-stage('SonarQube Analysis') {
+
+        stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('SonarQube') {
                     sh '''
@@ -25,9 +25,16 @@ stage('SonarQube Analysis') {
                 }
             }
         }
+
         stage('Package') {
             steps {
                 sh 'mvn package'
+            }
+        }
+
+        stage('Deploy to Nexus') {
+            steps {
+                sh 'mvn deploy'
             }
         }
     }
